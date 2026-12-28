@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<title>Dragon Ball Character Archive</title>
+<meta name="description" content="Explore the Goku, Vegeta and Broly biographies in a unified interactive character archive.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="home" aria-label="Return to archive cover">
+    <span class="brand-orb" aria-hidden="true"><b>★</b><b>★</b><b>★</b><b>★</b></span>
+    <span><strong>DRAGON BALL</strong><small>CHARACTER ARCHIVE</small></span>
+  </button>
+  <div class="top-right"><span class="roster-count" id="roster-count"></span><button class="top-action" id="slide-view">Original PPT</button></div>
+</header>
+<main class="app-shell">
+  <aside class="sidebar" aria-label="Character and section navigation">
+    <section class="selector">
+      <div class="selector-title"><span>CHOOSE CHARACTER</span><span class="live-label" id="active-race">UNIVERSE 7</span></div>
+      <div class="wheel-wrap">
+        <div class="wheel" id="wheel" aria-label="Rotating character selector">
+          <div class="wheel-orbit"></div>
+          <div class="wheel-inner"></div>
+          <div class="wheel-hub" id="wheel-hub" aria-hidden="true"></div>
+          <div class="rotor" id="rotor"></div>
+        </div>
+      </div>
+      <div class="character-switch">
+        <button id="char-prev" aria-label="Previous character">Previous</button>
+        <div class="active-name" id="active-name"></div>
+        <button id="char-next" aria-label="Next character">Next</button>
+      </div>
+      <div class="roster-tabs" id="roster-tabs" aria-label="All characters"></div>
+    </section>
+    <section class="chapters" aria-label="Biography sections">
+      <div class="section-label"><span>BIOGRAPHY</span><span id="chapter-count">01 / 12</span></div>
+      <nav id="chapter-nav"></nav>
+    </section>
+  </aside>
+  <div class="content-area">
+    <div class="content-header">
+      <div class="section-path"><span id="crumb-character">Goku</span><span class="crumb-sep">/</span><span id="crumb-section">Cover</span></div>
+      <div class="section-select"><label class="sr-only" for="section-picker">Choose biography section</label><select id="section-picker"></select></div>
+      <div class="panel-indicator" id="panel-indicator">01 / 12</div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div id="progress-line"></div></div>
+    <article id="panel" class="panel" aria-live="polite"></article>
+    <footer class="panel-navigation">
+      <button id="panel-prev" class="secondary">Previous panel</button>
+      <div id="panel-dots" class="panel-dots" aria-label="Quick panel navigation"></div>
+      <button id="panel-next" class="primary">Next panel</button>
+    </footer>
+    <p class="site-note">Illustrated collector biography · Unofficial fan archive.</p>
+  </div>
+</main>
+<dialog id="original-dialog" aria-label="Original presentation slide">
+  <div class="dialog-header"><strong id="dialog-title">Original slide</strong><button id="dialog-close" aria-label="Close original slide">Close</button></div>
+  <img id="original-image" alt="Original biography presentation slide">
+</dialog>
+<noscript>Please enable JavaScript to explore the character archive.</noscript>
+</body>
+</html>
